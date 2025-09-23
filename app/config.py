@@ -1,6 +1,8 @@
 # app/config.py
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
+from urllib.parse import urlsplit
+
 
 class Settings(BaseSettings):
     # Load from .env; ignore unexpected keys (like stray lowercase env vars)
@@ -17,3 +19,6 @@ class Settings(BaseSettings):
     port: int = Field(8000, env="PORT")
 
 settings = Settings()
+
+masked = settings.mongodb_uri.split("@")[-1]  # everything after '@'
+print(f"[CONFIG] Using Mongo URI hosts: {masked}")
