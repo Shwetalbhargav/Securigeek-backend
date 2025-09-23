@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional
-from ..db import get_issues_collection
-from ..repositories.issues_repo import IssuesRepository
-from ..models import IssueCreate, IssueUpdate, IssueDB
+from app.db import get_issues_collection
+from app.repositories.issues_repo import IssuesRepository
+from app.models import IssueCreate, IssueUpdate, IssueDB
 
 router = APIRouter(prefix="/issues", tags=["issues"])
 

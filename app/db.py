@@ -2,7 +2,7 @@
 from typing import Optional
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo.errors import ConfigurationError, ServerSelectionTimeoutError
-from .config import settings
+from app.config import settings
 
 _client: Optional[AsyncIOMotorClient] = None
 
@@ -46,3 +46,5 @@ async def close_db() -> None:
     if _client is not None:
         _client.close()
         _client = None
+
+        

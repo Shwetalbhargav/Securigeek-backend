@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from motor.motor_asyncio import AsyncIOMotorCollection
 from pymongo import ReturnDocument
-from ..models import IssueCreate, IssueUpdate, IssueDB
+from app.models import IssueCreate, IssueUpdate, IssueDB
 
 class IssuesRepository:
     def __init__(self, col: AsyncIOMotorCollection):
